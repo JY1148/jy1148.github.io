@@ -116,6 +116,28 @@ input[type=range]{width:100%;height:44px;accent-color:#06233b;margin-top:10px}
   <li><b data-z="核对">Check</b><p data-z="每个说法都对照代码和文档。">Every claim goes back to the code and the docs.</p></li>
   <li><b data-z="标明">Mark</b><p data-z="没核实的，就写明是推断。">Anything unproven is labeled as inferred.</p></li>
  </ol>
+ <style>
+ .speak{display:grid;gap:36px clamp(32px,6vw,80px);align-items:center;margin-top:72px}.speak>*>p{margin-top:14px}
+ .speak .go a{background:#fff;color:var(--navy)}.speak .go a:first-child{background:var(--sun)}.speak .go a:hover{background:var(--navy);color:#fff}
+ .deck{position:relative;isolation:isolate;margin:14px 10px}.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-1;background:var(--sun);transform:rotate(-3.5deg)}.deck::after{background:var(--sea);transform:rotate(3deg)}
+ .say{background:#fff;color:var(--navy);border-radius:20px;padding:clamp(22px,3vw,36px);min-height:330px;display:flex;flex-direction:column}
+ .ai .say p{color:var(--navy)}.say #cn{font:700 clamp(26px,3vw,34px)/1.35 Gabarito,var(--cjk),sans-serif;margin-top:8px}
+ .say #en{font-size:21px;font-weight:600;margin-top:18px;min-height:3.2em}.say #en small{display:block;font-size:16px;font-weight:400;margin-top:4px}
+ .say .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px}.say button{border:2px solid var(--navy);background:#fff;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600}
+ .say button:hover{background:#dff1f6}.say #show{background:var(--navy);color:#fff}.say #show:hover{background:#0d3a5e}
+ @media(min-width:820px){.speak{grid-template-columns:1fr 1fr}}
+ </style>
+ <article class="speak">
+  <div><h3 data-z="脱口而出：把我的英语笔记变成练习">English Reflex: my own notes, turned into practice</h3>
+   <p data-z="从 2024 年起，我记下了 421 条英语表达。后来我用 AI 把它们扩展成 604 道练习：先看中文，自己开口说，再看自然的英文。">Since 2024 I've kept 421 notes on English expressions. With AI, they've grown into 604 exercises for Chinese speakers: read the Chinese, say it out loud, then see how it sounds in natural English.</p>
+   <p data-z="我当过英语老师，所以每道题都有释义、搭配和替换说法，并用脚本检查答案有没有真的用上要学的词。姊妹站“动词练习室”专练 80 个动词。">I used to teach English, so each one explains the meaning, the usual pairings and other ways to say it. A script checks that every answer really uses the phrase being taught. Its sister site, Verb Workshop, drills 80 verbs.</p>
+   <div class="go"><a href="https://jy1148.github.io/communication-and-expression-suite/english-reflex/" data-z="打开脱口而出">Open English Reflex</a><a href="https://jy1148.github.io/communication-and-expression-suite/verb-workshop/" data-z="动词练习室">Verb Workshop</a></div></div>
+  <div class="deck"><div class="say">
+   <p data-z="用英语怎么说？">How would you say this in English?</p>
+   <p id="cn" lang="zh-CN"></p><p id="en" aria-live="polite"></p>
+   <div class="row"><button id="show" data-z="看英文">Show the English</button><button id="again" data-z="换一句">Try another</button></div>
+  </div></div>
+ </article>
  <div class="kit" id="kit"></div>
  <div class="honest"><div><h3 data-z="我不会说的话">What I won't claim</h3><p data-z="我没有测过 AI 让我快了多少，所以不报数字。我看的是有没有人采用、能不能复用、过不过得了评审。">I haven't measured how much faster AI makes me, so I don't quote a number. I look at whether people adopt it, reuse it and approve it in review.</p></div>
  <div><h3 data-z="接下来想做的">What I want to do next</h3><p data-z="把 AI 放进真正上线的服务里，而不只是围绕它做工具。">Put AI inside a live production service, beyond the tools around it.</p></div></div>
@@ -267,9 +289,9 @@ const items=[
  art('mist','Mist','云山'),kit[3],
  art('sea','Open water','海面'),kit[4],
  app('guard.svg',['Traffic guardrail','流量护栏'],['Catches oversized requests before they turn into irreversible cost. Try the simplified version under Impact.','在产生无法收回的成本之前拦下过大的请求。“成果”部分有简化版可以试玩。'],'#1c57b0','#fff'),
- app('coach',['Dumbbell coach','哑铃教练'],['Counts curls by reading your elbow angle through a webcam. Python, MediaPipe, OpenCV.','通过摄像头读取肘部角度，自动数哑铃弯举。Python、MediaPipe、OpenCV。'],'#ffd91f','#06233b','https://github.com/JY1148/my-dumbbell-curls-coach')
+ app('speak.svg',['English Reflex','脱口而出'],['604 speaking exercises for Chinese speakers, grown with AI from my own English notes.','用 AI 把我自己的英语笔记扩展成 604 道开口练习。'],'#ffd91f','#06233b','https://jy1148.github.io/communication-and-expression-suite/english-reflex/')
 ];
-const linkTo=it=>{const a=document.createElement('a'),site=it.link.includes('github.io');a.href=site?it.link+(zh?'?lang=zh':'?lang=en'):it.link;a.textContent=site?(zh?'打开网站':'Open the site'):(zh?'在 GitHub 看代码':'Read the code on GitHub');return a};
+const linkTo=it=>{const a=document.createElement('a'),site=it.link.includes('github.io');a.href=it.link.includes('e2h')?it.link+(zh?'?lang=zh':'?lang=en'):it.link;a.textContent=site?(zh?'打开网站':'Open the site'):(zh?'在 GitHub 看代码':'Read the code on GitHub');return a};
 const src=n=>'img/'+(n.includes('.')?n:n+'.webp');
 const jobs=[
  [['Amazon','亚马逊'],['Software Engineer','软件工程师'],['Nov 2024 to now, Seattle','2024 年 11 月至今，西雅图'],[
@@ -351,6 +373,18 @@ function arm(){const a=+$('bend').value;if(a>160)down=true;if(a<70&&down){down=f
  $('zone').textContent=a<20?(zh?'弯得太紧':'bent too far'):a>170?(zh?'伸得太直':'too straight'):a<=30||a>=160?(zh?'接近极限':'near the limit'):(zh?'角度合适':'good angle')}
 $('bend').oninput=arm;
 
+/* ---------- practice card, from the English Reflex deck ---------- */
+const deck=[
+ ['我完全忘了那个会议。','The meeting completely slipped my mind.',"slip someone's mind",'一时忘了某件事'],
+ ['她的名字就在嘴边，却想不起来。','Her name is on the tip of my tongue.','on the tip of my tongue','明明知道，却一时说不出来'],
+ ['我们先把时间线定下来。',"Let’s nail down the timeline first.",'nail down','把细节最终确定下来'],
+ ['提前说一声：时间安排可能会变。','Just a heads-up: the schedule may change.','a heads-up','提前提醒，让对方有准备'],
+ ['我很想帮忙，但今天抽不开身。',"I’d love to help, but I’m tied up today.","I’d love to, but…",'礼貌地婉拒']];
+let at=0,shown=false;
+function say(){const[c,e,term,m]=deck[at];$('cn').textContent=c;$('en').replaceChildren();if(shown){$('en').append(e);const n=document.createElement('small');n.textContent=zh?term+'：'+m:'The phrase to learn: '+term;$('en').append(n)}}
+$('show').onclick=()=>{shown=true;say()};
+$('again').onclick=()=>{at=(at+1)%deck.length;shown=false;say()};
+
 /* ---------- guardrail demo, invented numbers ---------- */
 const CAP=160,BIG=90;let q=[],enforce=false,broken=false,note='watch',timer=0;
 const rnd=()=>3+Math.round(Math.random()*4),count=()=>q.reduce((a,x)=>a+(x.k?0:x.n),0);
@@ -381,7 +415,7 @@ function draw(){document.documentElement.lang=zh?'zh-CN':'en';
  cards.forEach((c,i)=>{c.b.ariaLabel=L(items[i].t);const s=c.b.querySelector('span');if(s)s.textContent=L(items[i].t)});
  $('jobs').replaceChildren(...jobs.map(([co,ro,wh,li])=>{const a=document.createElement('article');a.className='job';const h=make('div','',a);make('h3',L(co),h);make('p',L(ro),h);make('p',L(wh),h);const u=make('ul','',a);li.forEach(x=>make('li',L(x),u));return a}));
  $('kit').replaceChildren(...kit.map(k=>{const a=document.createElement('article'),m=new Image();m.src=src(k.img);m.alt='';a.append(m);make('h3',L(k.t),a);make('p',L(k.d),a);if(k.link)make('p','',a).append(linkTo(k));return a}));
- sim();arm();if($('dlg').open)fill()}
+ say();sim();arm();if($('dlg').open)fill()}
 try{zh=(localStorage.lang||(navigator.language.startsWith('zh')?'':'en'))==='zh'}catch{}
 if(location.hash==='#zh')zh=true;
 $('lang').onclick=()=>{zh=!zh;try{localStorage.lang=zh?'zh':'en'}catch{}draw()};
