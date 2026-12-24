@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jinzhou Yan</title>
+<meta name="description" content="Jinzhou Yan is a software engineer who designs. He builds AI agents, tools and dependable backend systems.">
+<meta property="og:title" content="Jinzhou Yan, software engineer who designs">
+<meta property="og:description" content="AI agents, dependable systems and drawings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jy1148.github.io/">
+<meta property="og:image" content="https://jy1148.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jy1148.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c2e);--ink:light-dark(#06233b,#eaf6fb);--soft:light-dark(#40596c,#a9c3d2);--line:light-dark(#cfdfe8,#23435a);--link:light-dark(#0b559c,#7fd0f2);--navy:#06233b;--sea:#52bad2;--sun:#ffd91f;--cjk:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC"}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",var(--cjk),sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,var(--cjk),sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);font-weight:700}h3{font-size:clamp(24px,3vw,32px);font-weight:700}
+p{margin:0;max-width:62ch}a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px #06233b}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+img,video{display:block;max-width:100%}
+:lang(zh) h1,:lang(zh) h2,:lang(zh) h3{line-height:1.25}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(90deg,#52bad2f2 0,#52bad2d9 34%,#52bad200 58%),var(--sea) url(img/sea.webp) 72% 50%/cover;color:var(--navy);overflow:clip}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
+.top a{color:inherit;text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.top a:hover{text-decoration:underline}.top b{flex:1;font:700 21px Gabarito,sans-serif}
+.lang{border:0;border-radius:99px;background:var(--navy);color:#fff;padding:0 18px;min-height:44px;font-weight:600}
+.lang:hover{background:#0d3a5e}
+.first{display:grid;gap:8px 24px;padding-bottom:36px}
+.intro{align-self:center;padding-block:20px 8px}
+.intro h1{font-size:clamp(44px,6.6vw,84px);font-weight:700;letter-spacing:-.02em;line-height:1}
+.intro p{font-size:clamp(19px,2vw,23px);line-height:1.45;margin-top:18px;max-width:30ch;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.go a{min-height:48px;padding:0 22px;border-radius:99px;display:flex;align-items:center;font-weight:600;text-decoration:none;color:var(--navy);background:#fff}
+.go a:first-child{background:var(--sun)}.go a:hover{background:var(--navy);color:#fff}
+.stage{height:clamp(360px,58vh,560px);position:relative;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage:active{cursor:grabbing}
+#spin{position:absolute;inset:0;transform-style:preserve-3d}
+.card{position:absolute;left:50%;top:50%;width:190px;height:250px;margin:-125px 0 0 -95px;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;will-change:transform;box-shadow:0 10px 26px #06233b40;text-align:left}
+.card img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.card.art{border:6px solid #fff}.card.back img,.card.back span{opacity:0}.card.art.back{background:#cdeaf2}
+.card.app{padding:12px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);color:var(--t)}
+.card.app img{height:150px;border-radius:7px;object-position:var(--o,50%) 0}
+.card.app span{font:700 21px/1.1 Gabarito,var(--cjk),sans-serif}
+.ctl{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.seg{display:flex;background:#fff;border-radius:99px;padding:4px}
+.seg button,.step{border:0;background:none;border-radius:99px;min-height:44px;padding:0 15px;font-weight:600;font-size:15px;color:var(--navy);white-space:nowrap}
+.seg button:hover{background:#dff1f6}.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:var(--navy);color:#fff}
+.step{background:#fff;width:52px;padding:0;font-size:20px}.step:hover{background:var(--sun)}
+@media(min-width:1000px){.first{grid-template-columns:minmax(0,5fr) minmax(0,8fr);min-height:min(760px,calc(100vh - 72px))}.gal{align-self:center}}
+@media(max-width:480px){.hero{background:linear-gradient(#52bad2e6 0,#52bad2cc 36%,#52bad200 60%),var(--sea) url(img/sea.webp) 72% 50%/cover}.ctl{gap:6px;flex-wrap:nowrap}.seg{flex:1}.seg button{flex:auto;padding:0 3px;font-size:14px}.step{width:44px;flex:none}.top{column-gap:14px}.top a,.lang{font-size:15px}.lang{padding:0 14px}.top b{display:none}.top .lang{margin-left:auto}}
+</style>
+<div class="hero">
+ <header class="w top"><b>Jinzhou Yan</b>
+  <a href="#ai">AI</a><a href="#impact" data-z="成果">Impact</a><a href="#experience" data-z="经历">Experience</a><a href="#about" data-z="关于">About</a>
+  <button class="lang" id="lang" lang="zh">中文</button></header>
+ <main class="w first">
+  <div class="intro">
+   <h1>Jinzhou Yan</h1>
+   <p data-z="会做设计的软件工程师。我让大型系统稳定运行，也探索怎样和 AI agent 一起做出靠得住的东西。">I'm a software engineer who designs. I keep large systems steady, and explore how to build things worth trusting with AI agents.</p>
+   <div class="go"><a href="#ai" data-z="看我的 AI 探索">See my AI work</a><a href="https://github.com/jy1148">GitHub</a><a href="https://www.linkedin.com/in/jy1148/">LinkedIn</a></div>
+  </div>
+  <section class="gal" aria-label="Gallery" data-l="作品画廊">
+   <div class="stage" id="stage"><div id="spin"></div></div>
+   <div class="ctl">
+    <button class="step" id="prev" aria-label="Previous" data-l="上一张">←</button>
+    <div class="seg" id="seg"><button data-m="ring" data-z="环形">Ring</button><button data-m="flow" data-z="封面流">Flow</button><button data-m="helix" data-z="螺旋">Helix</button><button data-m="stack" data-z="堆叠">Stack</button><button data-m="grid" data-z="网格">Grid</button></div>
+    <button class="step" id="next" aria-label="Next" data-l="下一张">→</button>
+   </div>
+  </section>
+ </main>
+</div>
+
+<style>
+.sec{padding-block:clamp(64px,9vw,120px)}
+.lead{margin-top:14px;color:var(--soft);font-size:19px}
+.proj{display:grid;gap:28px clamp(28px,5vw,72px);margin-top:56px;align-items:center}
+.proj p{margin-top:14px}.proj .meta{color:var(--soft);font-size:15px}
+.shot{border-radius:16px;overflow:hidden;background:#000}.shot video{width:100%}
+.try{background:var(--sun);color:var(--navy);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:8px 32px;align-items:center;margin-top:28px}
+.try svg{width:100%;max-width:300px;margin:auto}
+.try output{font:700 clamp(52px,8vw,84px)/1 Gabarito,sans-serif;display:block}
+.nums{display:flex;gap:36px;margin-top:16px}.nums span{font-weight:500}
+input[type=range]{width:100%;height:44px;accent-color:#06233b;margin-top:10px}
+@media(min-width:820px){.proj{grid-template-columns:1fr 1fr}.proj.flip .shot{order:2}.try{grid-template-columns:1fr 1.2fr}}
+.ai{background:#164a9c;color:#fff}.ai .lead,.ai p{color:#e3eefb}.ai a{color:var(--sun)}
+.flow{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:2px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border-radius:18px;overflow:hidden}
+.flow li{background:#0f3a80;padding:24px}.flow li:nth-child(3){background:var(--sun);color:var(--navy)}.flow li:nth-child(3) p{color:var(--navy)}
+.flow b{font:700 26px/1.1 Gabarito,var(--cjk),sans-serif}.flow p{margin-top:8px;font-size:16px}
+.kit{display:grid;gap:44px 28px;margin-top:64px}.kit img{width:100%;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.kit h3{margin-top:18px}.kit p{margin-top:8px}
+@media(min-width:760px){.kit{grid-template-columns:repeat(6,1fr)}.kit article{grid-column:span 2}.kit article:nth-child(-n+2){grid-column:span 3}}
+.honest{margin-top:64px;padding-top:28px;border-top:2px solid #5d8fd6;display:grid;gap:28px 48px}.honest p{margin-top:8px}
+@media(min-width:760px){.honest{grid-template-columns:1fr 1fr}}
+</style>
+<section class="sec ai" id="ai"><div class="w">
+ <h2 data-z="我指挥 agent，也核对它的每一句话">I direct agents, then check their work</h2>
+ <p class="lead" data-z="AI 写得很快，难的是让人敢用。所以我的重点放在规则、来源和验证上。">AI is quick to write. Getting people to rely on it is harder, so I spend my time on rules, sources and proof.</p>
+ <ol class="flow">
+  <li><b data-z="定方向">Direct</b><p data-z="我决定结构、来源和边界。">I set the structure, the sources and the limits.</p></li>
+  <li><b data-z="动手做">Build</b><p data-z="agent 写代码、画图、录制。">The agent writes, draws and records.</p></li>
+  <li><b data-z="核对">Check</b><p data-z="每个说法都对照代码和文档。">Every claim goes back to the code and the docs.</p></li>
+  <li><b data-z="标明">Mark</b><p data-z="没核实的，就写明是推断。">Anything unproven is labeled as inferred.</p></li>
+ </ol>
+ <div class="kit" id="kit"></div>
+ <div class="honest"><div><h3 data-z="我不会说的话">What I won't claim</h3><p data-z="我没有测过 AI 让我快了多少，所以不报数字。我看的是有没有人采用、能不能复用、过不过得了评审。">I haven't measured how much faster AI makes me, so I don't quote a number. I look at whether people adopt it, reuse it and approve it in review.</p></div>
+ <div><h3 data-z="接下来想做的">What I want to do next</h3><p data-z="把 AI 放进真正上线的服务里，而不只是围绕它做工具。">Put AI inside a live production service, beyond the tools around it.</p></div></div>
+</div></section>
+
+<style>
+.sim{margin-top:48px;background:#e2f3f8;color:var(--navy);border-radius:20px;padding:clamp(18px,3vw,36px)}
+.sim .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.sim p{margin-top:8px}
+.sim button{border:2px solid var(--navy);background:#fff;border-radius:99px;min-height:46px;padding:0 20px;font-weight:600}
+.sim button:hover{background:#cbe8f1}.sim #burst{background:var(--sun)}.sim [aria-pressed=true],.sim [aria-pressed=true]:hover{background:var(--navy);color:#fff}
+.bars{height:230px;display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(2px,.6vw,8px);align-items:end;margin-top:24px;border-bottom:3px solid var(--navy)}
+.bars i{display:block;border-radius:5px 5px 0 0;background:#1c57b0;min-height:3px}
+.bars .flag{background:#ffd91f;border:2px solid var(--navy);border-bottom:0}.bars .stop{background:none;border:2px dashed var(--navy);border-bottom:0}.bars .blind{background:#7d95a5}
+.meter{height:18px;border-radius:9px;background:#fff;overflow:hidden;margin-top:18px}.meter div{height:100%;background:#1c57b0;width:0;transition:width .3s}
+.sim #say{font-weight:600;min-height:3.2em;margin-top:14px}.sim small{font-size:14px}
+.wins{margin-top:72px;display:grid;gap:40px 48px}.wins b{display:block;font:700 clamp(44px,4.6vw,60px)/1 Gabarito,var(--cjk),sans-serif;color:var(--link)}.wins p{margin-top:12px}
+@media(min-width:760px){.wins{grid-template-columns:repeat(3,1fr)}}
+.tally{margin-top:56px;padding-top:24px;border-top:2px solid var(--line);font-size:19px}
+</style>
+<section class="sec" id="impact"><div class="w">
+ <h2 data-z="在代价发生之前拦住它">Stopping the cost before it happens</h2>
+ <p class="lead" data-z="我在亚马逊设计了一套实时护栏：过大的请求会在产生无法收回的成本之前被拦下。以前这要靠值班的人收到告警后手动处理。">At Amazon I designed a real-time guardrail that catches oversized requests before they turn into costs nobody can take back. It used to take an engineer, an alarm and a manual script.</p>
+ <div class="sim">
+  <h3 data-z="自己试试看">Try the idea</h3>
+  <p data-z="每根柱子是一段时间内的请求量，系统只看最近这一段的总和。">Each bar is a slice of recent traffic. The guardrail watches the total across all of them.</p>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+  <p id="say" role="status"></p>
+  <div class="row"><button id="burst" data-z="发一个超大请求">Send a huge request</button><button id="enf" aria-pressed="false" data-z="开启拦截">Enforce the limit</button><button id="brk" aria-pressed="false" data-z="弄坏计数器">Break the counter</button></div>
+  <p><small data-z="简化演示，所有数字都是虚构的。">A simplified demo. All of its numbers are made up.</small></p>
+ </div>
+ <div class="wins">
+  <div><b>~60%</b><p data-z="把一个核心流程从同步等待改成异步后，核心处理时间比旧流程短约 60%，客户不需要改任何接口。">The core step of a key workflow takes about 60% less time since I made it asynchronous. Customers didn't have to change anything.</p></div>
+  <div><b data-z="0 丢失">0 lost</b><p data-z="把关键事件迁移到新的队列管道，一周内逐步放量到 100%，没有丢一条。">I moved a critical event stream to a new pipeline, in steps up to 100% over a week. Not one event was dropped.</p></div>
+  <div><b data-z="0 停机">0 downtime</b><p data-z="数据库负载过高时，我定位到一条慢查询，用一个在线索引让它恢复正常，全程没有停机。">I traced an overloaded database to one slow query, and fixed it with one index while it kept running.</p></div>
+ </div>
+ <p class="tally" data-z="两年里：300 多次代码交付，解决 130 多个工单，和四个伙伴团队一起上线。">In two years: 300+ shipped code changes, 130+ tickets resolved, and launches with four partner teams.</p>
+</div></section>
+
+<style>
+.how{background:var(--sun);color:var(--navy)}.how .big{display:grid;gap:20px 64px;margin-top:44px;align-items:center}
+.how .big b{font:700 clamp(84px,15vw,190px)/.85 Gabarito,var(--cjk),sans-serif;letter-spacing:-.03em;display:block}.how .big span{font-weight:600;font-size:21px;display:block;margin-top:14px}
+.how .big p{font-size:clamp(19px,2.1vw,24px);line-height:1.5}.how .big p+p{margin-top:16px}
+.rules{display:grid;gap:32px 44px;margin-top:64px;padding-top:36px;border-top:3px solid var(--navy)}.rules p{margin-top:10px}
+@media(min-width:760px){.how .big{grid-template-columns:5fr 7fr}.rules{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="sec how" id="how"><div class="w">
+ <h2 data-z="找到原因，而不是重启了事">Find the cause, don't just rerun it</h2>
+ <div class="big"><div><b data-z="14">14</b><span data-z="个月，一直被当成“偶发”的问题">months of a bug written off as random</span></div>
+ <div><p data-z="用户自己摸索出一个办法：等 10 到 15 分钟就好了。">The customer had found their own fix: wait 10 to 15 minutes.</p><p data-z="这句话就是线索。它指向一个 10 分钟的缓存，和一段切换组织后没有刷新的页面代码。问题从来不是随机的。">That was the clue. It pointed to a 10-minute cache, and to a page that didn't refresh when people switched organizations. It had never been random.</p></div></div>
+ <div class="rules">
+  <div><h3 data-z="先观察，再执行">Watch, then enforce</h3><p data-z="新逻辑先在后台跑，只记录不影响用户；再小比例放量，出问题自动回滚。">New logic runs quietly beside the old. Then it goes live in small steps, and rolls itself back if something breaks.</p></div>
+  <div><h3 data-z="说清楚我不知道什么">Say what I don't know</h3><p data-z="没有复现的问题，我会直接告诉用户还没有复现。">If I haven't reproduced a problem, I tell the customer exactly that.</p></div>
+  <div><h3 data-z="让告警说真话">Make alarms honest</h3><p data-z="告警响了，就该真的有事要处理。我重新设计告警和看板，减少噪音。">An alarm should mean someone needs to act. I've redesigned alarms and dashboards to cut the noise.</p></div>
+ </div>
+</div></section>
+
+<style>
+.peak{height:clamp(220px,36vw,440px);background:#8fb9cd url(img/peak.webp) 50% 40%/cover}
+.job{display:grid;gap:8px clamp(28px,5vw,72px);padding-block:36px;border-top:2px solid var(--line)}
+.job:first-of-type{margin-top:44px}
+.job ul{margin:0;padding-left:20px;max-width:68ch}.job li+li{margin-top:8px}.job li::marker{color:var(--link)}
+.job p{color:var(--soft)}.job h3+p{margin-top:8px;color:var(--ink);font-weight:600}
+@media(min-width:820px){.job{grid-template-columns:4fr 7fr}}
+</style>
+<div class="peak" role="img" aria-label="Illustration of a snowy mountain ridge"></div>
+<section class="sec" id="experience"><div class="w">
+ <h2 data-z="从讲台到后端系统">From the classroom to backend systems</h2>
+ <div id="jobs"></div>
+</div></section>
+
+<section class="sec" id="earlier" style="padding-top:0"><div class="w">
+ <h2 data-z="早期实验：会看动作的 AI">Earlier experiments: AI that watches you move</h2>
+ <article class="proj">
+  <div class="shot"><video src="img/coach.mp4" poster="img/coach.webp" muted loop playsinline aria-label="Dumbbell coach reading elbow angles during a curl"></video></div>
+  <div><h3 data-z="哑铃弯举教练">Dumbbell curls coach</h3>
+   <p data-z="摄像头找到你的肩、肘、腕，算出每只手臂的肘部角度，并按完整动作计数。数字的颜色会告诉你是否弯得太紧或伸得太直。">A webcam finds your shoulder, elbow and wrist, works out the angle of each arm, and counts only full curls. The color of the number tells you when you've bent or straightened too far.</p>
+   <p class="meta">Python, MediaPipe, OpenCV</p>
+   <p><a href="https://github.com/JY1148/my-dumbbell-curls-coach" data-z="在 GitHub 看代码">Read the code on GitHub</a></p></div>
+ </article>
+ <div class="try">
+  <svg viewBox="0 10 320 330" role="img" aria-label="Arm bending at the elbow"><path d="M70 40 L130 180" stroke="#06233b" stroke-width="34" stroke-linecap="round"/><g id="fore"><path d="M130 180 L240 180" stroke="#06233b" stroke-width="28" stroke-linecap="round"/><path d="M240 150V210" stroke="#1c57b0" stroke-width="16" stroke-linecap="round"/><path d="M240 140V158M240 202V220" stroke="#1c57b0" stroke-width="34" stroke-linecap="butt"/></g><circle cx="130" cy="180" r="9" fill="#fff"/><circle cx="70" cy="40" r="9" fill="#fff"/></svg>
+  <div><h3 data-z="拖一拖，试试它的规则">Drag to try its rules</h3>
+   <div class="nums"><div><output id="ang" for="bend">165°</output><span id="zone"></span></div><div><output id="reps">0</output><span data-z="次弯举">curls</span></div></div>
+   <input type="range" id="bend" min="5" max="178" value="165" aria-label="Elbow angle" data-l="肘部角度">
+   <p data-z="伸到 160° 以上，再弯到 70° 以下，才算一次。">Straighten past 160°, then bend under 70°. That's one curl.</p></div>
+ </div>
+ <article class="proj flip">
+  <div class="shot"><video src="img/archery.mp4" poster="img/archery.webp" muted loop playsinline aria-label="Action Catcher labelling an archer's movement"></video></div>
+  <div><h3>Action Catcher</h3>
+   <p data-z="用 Create ML 训练的动作分类模型。它跟踪身体骨架，再判断视频里是哪种运动，例如这里的射箭。">An action classifier trained with Create ML. It tracks the body's skeleton through a video and names the sport, like the archery here.</p>
+   <p class="meta" data-z="机器学习，姿态识别">Machine learning, pose recognition</p></div>
+ </article>
+</div></section>
+
+<style>
+.about{background:#04121f url(img/fireworks.webp) 100% 40%/auto 130% no-repeat;color:#eaf6fb}
+.about .w{display:grid;gap:36px clamp(32px,6vw,88px);align-items:center}
+.about figure{margin:0;background:#fff;padding:14px 14px 48px;max-width:400px;transform:rotate(-2.5deg);box-shadow:0 20px 50px #0008}
+.about p{font-size:19px;margin-top:18px}.about .txt{background:#04121fe6;border-radius:16px;padding:20px}
+@media(min-width:820px){.about .w{grid-template-columns:5fr 7fr}.about .txt{padding:28px}}
+.bye{background:#2fa8d8 url(img/pool.webp) 50% 42%/cover;padding-block:clamp(72px,12vw,150px)}
+.bye .box{background:#fff;color:var(--navy);border-radius:20px;padding:clamp(24px,4vw,48px);max-width:640px}
+.bye a{color:inherit;font-weight:600;display:inline-flex;min-height:44px;align-items:center;overflow-wrap:anywhere}
+.bye .mail{font-size:clamp(18px,2.6vw,24px);margin-top:12px}.bye .row{display:flex;gap:24px}
+footer{padding-block:24px;color:var(--soft);font-size:15px}
+</style>
+<section class="sec about" id="about"><div class="w">
+ <figure><img src="img/me.webp" width="1000" height="1048" style="height:auto" alt="Jinzhou in a black hoodie on a snowy street at dusk" loading="eager"></figure>
+ <div class="txt"><h2 data-z="先会讲课，再会写代码">I learned to explain before I learned to code</h2>
+  <p data-z="我是 Jinzhou，同事叫我 Jason。写软件之前，我在广州教高中英语。备课和做产品很像：先弄清对方卡在哪里，再决定怎么呈现。">I'm Jinzhou, and Jason at work. Before software, I taught high-school English in Guangzhou. Planning a lesson is a lot like designing a product: find where people get stuck, then decide what to show them.</p>
+  <p data-z="后来我在东北大学读了信息系统硕士，现在在西雅图做后端系统。语言学、平面设计和视频剪辑一直是我的兴趣，这个网站上的插画也是其中一部分。">I went on to a master's in information systems at Northeastern, and now build backend systems in Seattle. Linguistics, graphic design and video editing have stayed with me, and the drawings on this site are part of that.</p></div>
+</div></section>
+<section class="bye" id="contact"><div class="w"><div class="box">
+ <h2 data-z="打个招呼">Say hello</h2>
+ <a class="mail" href="mailto:yanjinzhou0624@gmail.com">yanjinzhou0624@gmail.com</a>
+ <div class="row"><a href="https://github.com/jy1148">GitHub</a><a href="https://www.linkedin.com/in/jy1148/">LinkedIn</a></div>
+</div></div></section>
+<footer><div class="w">© 2026 Jinzhou Yan</div></footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:20px;width:min(920px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#04121fcc}
+dialog img{width:100%;max-height:68vh;object-fit:contain;background:#04121f}
+.cap{padding:22px 26px 26px;display:grid;grid-template-columns:1fr auto;gap:6px 20px;align-items:start}
+.cap p{grid-column:1/-1}.cap button{border:0;border-radius:99px;background:var(--sun);color:var(--navy);font-weight:600;min-height:44px;padding:0 20px}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><img id="di" alt=""><div class="cap"><h3 id="dt"></h3><button id="dx" data-z="关闭">Close</button><p id="dp"></p><p id="da"></p></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let zh=false;const L=a=>a[zh?1:0];
+
+/* ---------- content: [English, 中文] ---------- */
+const art=(img,en,cn)=>({img,t:[en,cn],d:['Digital illustration','数字插画']});
+const app=(img,t,d,c,k,link)=>({img,t:Array.isArray(t)?t:[t,t],d,c,k,link});
+const kit=[
+ app('e2h.svg',['Everything to HTML','万物转网页'],['A public site that rebuilds articles, podcasts and videos as interactive pages, with flow diagrams, timelines and argument maps. A coding agent writes the commits. I choose the sources, set the rules and review.','一个公开网站，把文章、播客和视频重做成可交互的页面，配上流向图、时间线和论证图。代码由 agent 提交，我负责选来源、定规则和审核。'],'#ffd91f','#06233b','https://jy1148.github.io/e2h-everything2html/'),
+ app('motion.svg','HijasonyUIKit',['A React motion kit that agents can assemble into short films. It has grown to 137 components and 159 demos.','一套 React 动效组件，agent 可以用它拼出短片。目前有 137 个组件、159 个演示。'],'#fff','#06233b'),
+ app('film.svg',['Animation-video skill','动画视频技能'],['Teaches an agent to storyboard, time the voice-over, record and check a short film. It passed review and joined my team\'s shared AI toolkit, with data-safety rules built in.','教 agent 写分镜、对齐旁白、录制并检查短片。它通过评审，进入了团队共用的 AI 工具库，并内置数据安全规则。'],'#1c57b0','#fff'),
+ app('checked.svg',['Explainers you can check','可核对的讲解页'],['Interactive guides to complex systems, from new-joiner onboarding to race conditions I model-checked with TLA+.','用可交互的页面讲清复杂系统，从新人入门，到用 TLA+ 做模型检验的并发问题。'],'#ffd91f','#06233b'),
+ app('tab.svg','aTab',['A Chrome new tab page with a command palette, sticky notes and Ask-AI prompts. Built on the open-source Tab Out.','Chrome 新标签页，带命令面板、便签和 AI 提问模板。基于开源项目 Tab Out 开发。'],'#fff','#06233b')
+];
+const items=[
+ art('pool','Pool','泳池'),kit[0],
+ art('peak','Ridge','雪岭'),kit[1],
+ art('fireworks','Fireworks','烟花'),kit[2],
+ art('mist','Mist','云山'),kit[3],
+ art('sea','Open water','海面'),kit[4],
+ app('guard.svg',['Traffic guardrail','流量护栏'],['Catches oversized requests before they turn into irreversible cost. Try the simplified version under Impact.','在产生无法收回的成本之前拦下过大的请求。“成果”部分有简化版可以试玩。'],'#1c57b0','#fff'),
+ app('coach',['Dumbbell coach','哑铃教练'],['Counts curls by reading your elbow angle through a webcam. Python, MediaPipe, OpenCV.','通过摄像头读取肘部角度，自动数哑铃弯举。Python、MediaPipe、OpenCV。'],'#ffd91f','#06233b','https://github.com/JY1148/my-dumbbell-curls-coach')
+];
+const linkTo=it=>{const a=document.createElement('a'),site=it.link.includes('github.io');a.href=site?it.link+(zh?'?lang=zh':'?lang=en'):it.link;a.textContent=site?(zh?'打开网站':'Open the site'):(zh?'在 GitHub 看代码':'Read the code on GitHub');return a};
+const src=n=>'img/'+(n.includes('.')?n:n+'.webp');
+const jobs=[
+ [['Amazon','亚马逊'],['Software Engineer','软件工程师'],['Nov 2024 to now, Seattle','2024 年 11 月至今，西雅图'],[
+  ['Break up a large translation platform into independent services on AWS, without changing the interfaces customers rely on.','把一个大型翻译平台拆分成 AWS 上的独立服务，同时不改变客户使用的接口。'],
+  ['Designed and launched a real-time guardrail that stops oversized requests before they create irreversible cost.','设计并上线实时护栏，在产生无法收回的成本之前拦下过大的请求。'],
+  ['Run load tests to find safe limits, and use the results to plan capacity and rollouts.','通过压力测试找出系统的安全上限，用于容量规划和上线决策。'],
+  ['Take part in on-call and major incidents, from first alarm to root cause and prevention.','参与值班和重大故障处理，从第一声告警到根因分析和预防。'],
+  ['Build AI skills, explainers and tools that help engineers work and learn.','制作 AI 技能、讲解页面和工具，帮助工程师工作和学习。']]],
+ [['T-Mobile','T-Mobile'],['Software Engineer, contract','软件工程师（合同制）'],['Jan to Nov 2024, Bellevue','2024 年 1 月至 11 月，贝尔维尤'],[
+  ['Worked across six projects, including device-status products used by more than 3,000 developers.','参与六个项目，其中的设备状态产品服务 3,000 多名开发者。'],
+  ['Built services with Java, Spring Boot, Oracle SQL and Cassandra, shipped through Docker, Kubernetes and GitLab.','用 Java、Spring Boot、Oracle SQL 和 Cassandra 开发服务，通过 Docker、Kubernetes 和 GitLab 交付。'],
+  ['Resolved more than 50 bottlenecks in systems handling tens of thousands of requests a minute, improving performance by 35%.','在每分钟处理数万次请求的系统中解决 50 多个瓶颈，性能提升 35%。'],
+  ['Worked with over 40 partner teams and stakeholders, cutting integration issues by 25%.','与 40 多个上下游协作方对接，集成问题减少 25%。']]],
+ [['BeaconFire','BeaconFire'],['Java Developer','Java 开发工程师'],['May 2023 to Jan 2024, remote','2023 年 5 月至 2024 年 1 月，远程'],[
+  ['Built a message-driven community app with Angular, TypeScript and Spring Boot, from design to delivery.','用 Angular、TypeScript 和 Spring Boot 开发消息驱动的社区应用，参与从设计到交付的全过程。']]],
+ [['Northeastern University','东北大学（美国）'],["Teaching Assistant, while earning a master's in information systems",'助教，同时攻读信息系统硕士'],['May 2022 to Apr 2023','2022 年 5 月至 2023 年 4 月'],[
+  ['Mentored students over three terms in web design, web development and object-oriented C++.','连续三个学期辅导学生，课程涵盖网页设计、Web 开发和 C++ 面向对象编程。']]],
+ [['Guangzhou No. 2 High School','广州市第二中学'],['English Teacher and event coordinator','英语教师、活动策划'],['Sep 2016 to Sep 2020, Guangzhou','2016 年 9 月至 2020 年 9 月，广州'],[
+  ['Taught English until June 2019, with lessons built around video, interactive exercises and real scenarios.','任教至 2019 年 6 月，用视频、互动练习和真实情境设计课程。'],
+  ['Raised classroom engagement by 30% and course completion by 25%.','课堂参与度提升 30%，课程完成率提升 25%。'],
+  ['Helped run events for more than 3,000 people, from drama festivals to the National Olympiad in Informatics.','协助组织 3,000 多人参加的活动，包括戏剧节和全国信息学奥林匹克竞赛。']]]
+];
+
+/* ---------- gallery ---------- */
+const N=items.length,stage=$('stage'),mod=(a,n)=>((a%n)+n)%n;
+let mode='ring',pos=0,goal=0,idle=true,drag=null,seen=true,raf=0,last=0;
+const cards=items.map((it,i)=>{const b=document.createElement('button');b.className='card '+(it.c?'app':'art');
+ const im=new Image();im.src=src(it.img);im.alt='';im.draggable=false;b.append(im);
+ if(it.c){b.style.cssText=`--c:${it.c};--t:${it.k}`;b.append(document.createElement('span'))}
+ b.onfocus=()=>{if(b.matches(':focus-visible'))to(i)};
+ b.onclick=()=>{if(!moved)open(i)};
+ $('spin').append(b);return{b,v:null,d:0}});
+let moved=false;
+const wrap=i=>mod(i-pos+N/2,N)-N/2;
+const place={
+ ring(i,W){const a=(i-pos)*2*Math.PI/N,R=Math.min(430,Math.max(330,W*.55)),c=Math.cos(a);return[Math.sin(a)*R,-c*46+20,(c-1)*R,a*57.3,0,1,.35+.65*Math.max(0,Math.min(1,c+.55)),i-pos]},
+ flow(i,W){const d=wrap(i),s=Math.sign(d),m=Math.abs(d),k=Math.min(m,1);return[s*(k*150+Math.max(0,m-1)*72),0,-k*170-m*14,-s*k*52,0,1.15,Math.max(0,Math.min(1,4.3-m)),d]},
+ helix(i,W){const d=wrap(i),a=d*.86,R=Math.min(250,W*.34);return[Math.sin(a)*R,d*33,(Math.cos(a)-1)*R,a*57.3,0,.86,Math.max(0,Math.min(1,(5.8-Math.abs(d))*.9))*(.45+.55*(Math.cos(a)+1)/2),d]},
+ stack(i){const f=mod(i-pos,N),out=f>N-1?N-f:0;return out?[-out*330,out*30,out*60,-out*30,-out*16,1.25,1-out,f]:[f*9,-f*9+20,-f*46,0,(i%3-1)*3,1.25,f<7?1:0,f]},
+ grid(i,W){const H=stage.clientHeight,c=W>560?6:4,r=Math.ceil(N/c),s=Math.min((W-8)/c/202,(H-20)/r/262,1.2);return[(i%c-(c-1)/2)*202*s,(Math.floor(i/c)-(r-1)/2)*262*s,0,0,0,s,1,0]}
+};
+function frame(t){
+ raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;const W=stage.clientWidth;
+ if(idle&&!calm.matches&&mode!=='grid')goal+=dt*(mode==='stack'?.35:.28);
+ pos+=calm.matches?goal-pos:(goal-pos)*(1-Math.exp(-dt*9));
+ let busy=idle&&!calm.matches||Math.abs(goal-pos)>.001;const e=calm.matches?1:1-Math.exp(-dt*11);
+ cards.forEach((c,i)=>{const g=place[mode](i,W),jump=c.v&&Math.abs(g[7]-c.d)>N/2;c.d=g[7];
+  if(!c.v||jump)c.v=g.slice(0,7);else for(let k=0;k<7;k++){const q=g[k]-c.v[k];if(Math.abs(q)>.01)busy=true;c.v[k]+=q*e}
+  const[x,y,z,ry,rz,s,o]=c.v;c.b.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${ry.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+  c.b.classList.toggle('back',Math.cos(ry/57.3)<0);c.b.style.opacity=o.toFixed(2);c.b.style.visibility=o<.03?'hidden':'visible'});
+ if(busy&&seen)run()}
+function run(){if(!raf)raf=requestAnimationFrame(frame)}
+function stop(){idle=false;run()}
+function to(i){const d=mod(i-goal+N/2,N)-N/2;goal=Math.round(goal+d);stop()}
+function step(n){if(mode==='grid')set('flow');goal=Math.round(goal)+n;stop()}
+function set(m){goal=Math.round(goal);pos=goal;mode=m;for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.m===m);for(const c of cards){if(c.v){c.d=place[m](cards.indexOf(c),stage.clientWidth)[7];c.v[3]=mod(c.v[3]+180,360)-180}}run()}
+if(calm.matches)idle=false;
+$('seg').onclick=e=>{if(e.target.dataset.m){idle=false;set(e.target.dataset.m)}};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+stage.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();step(k)}};
+stage.onpointerdown=e=>{drag={x:e.clientX,g:goal,v:0,l:e.clientX,t:e.timeStamp};moved=false};
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)<7)return;moved=true;idle=false;drag.v=(e.clientX-drag.l)/Math.max(1,e.timeStamp-drag.t);drag.l=e.clientX;drag.t=e.timeStamp;if(mode!=='grid')goal=drag.g-dx/110;run()});
+const drop=()=>{if(!drag)return;if(moved&&mode!=='grid')goal=Math.round(goal-drag.v*1.6);drag=null;run();setTimeout(()=>moved=false,0)};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+const vis=new IntersectionObserver(r=>{seen=r[0].isIntersecting;if(seen)run()});vis.observe(stage);
+const size=new ResizeObserver(run);size.observe(stage);
+
+/* ---------- detail view ---------- */
+let cur=0;
+function fill(){const it=items[cur];$('di').src=src(it.img);$('di').alt=L(it.t);$('dt').textContent=L(it.t);$('dp').textContent=L(it.d);$('da').replaceChildren();if(it.link){$('da').append(linkTo(it))}}
+function open(i){cur=i;stop();goal=pos;const r=cards[i].b.getBoundingClientRect();fill();$('dlg').showModal();
+ if(!calm.matches){const d=$('dlg').getBoundingClientRect();$('dlg').animate([{transform:`translate(${r.x+r.width/2-d.x-d.width/2}px,${r.y+r.height/2-d.y-d.height/2}px) scale(${Math.max(.1,r.width/d.width)})`,opacity:.3},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.25,1)'})}}
+$('dx').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+
+/* ---------- elbow demo: same thresholds as the project ---------- */
+let down=true,reps=0;
+function arm(){const a=+$('bend').value;if(a>160)down=true;if(a<70&&down){down=false;reps++}
+ $('fore').setAttribute('transform',`rotate(${(-113.2+a).toFixed(1)} 130 180)`);$('ang').textContent=a+'°';$('reps').textContent=reps;
+ $('zone').textContent=a<20?(zh?'弯得太紧':'bent too far'):a>170?(zh?'伸得太直':'too straight'):a<=30||a>=160?(zh?'接近极限':'near the limit'):(zh?'角度合适':'good angle')}
+$('bend').oninput=arm;
+
+/* ---------- guardrail demo, invented numbers ---------- */
+const CAP=160,BIG=90;let q=[],enforce=false,broken=false,note='watch',timer=0;
+const rnd=()=>3+Math.round(Math.random()*4),count=()=>q.reduce((a,x)=>a+(x.k?0:x.n),0);
+for(let i=0;i<20;i++)q.push(i===14?{n:BIG,k:'flag'}:{n:rnd(),k:''});
+const says={calm:['Normal traffic. Everything goes through.','流量正常，全部放行。'],
+ watch:['Over the limit. In watch mode it only gets flagged, so I can see who would be affected before I block anyone.','超过上限。观察模式下只做标记，这样在真正拦截之前，就能看到谁会受影响。'],
+ stop:['Blocked before it costs anything. Normal requests keep flowing.','在产生成本之前拦下了，正常请求不受影响。'],
+ blind:['The counter is down, so requests pass uncounted. A broken guardrail should never stop real work.','计数器坏了，请求照常放行，只是不计数。护栏自己出故障时，不该挡住正常工作。']};
+function sim(){const c=count();$('bars').replaceChildren(...q.map(x=>{const i=document.createElement('i');i.className=x.k;i.style.height=x.n/BIG*96+'%';return i}));
+ $('fill').style.width=Math.min(100,c/CAP*100)+'%';const t=L(says[note]);if($('say').textContent!==t)$('say').textContent=t}
+function push(n){let k='';if(broken){k='blind';note='blind'}else if(count()-(q[0].k?0:q[0].n)+n>CAP){k=enforce?'stop':'flag';note=enforce?'stop':'watch'}
+ q.push({n,k});q.shift();if(!q.some(x=>x.k))note='calm';sim()}
+$('burst').onclick=()=>push(BIG);
+$('enf').onclick=()=>{enforce=!enforce;$('enf').setAttribute('aria-pressed',enforce);for(const x of q)if(x.k==='flag'){x.n=rnd();x.k=''}if(!broken)note='calm';sim()};
+$('brk').onclick=()=>{broken=!broken;$('brk').setAttribute('aria-pressed',broken);note=broken?'blind':'calm';sim()};
+const simView=new IntersectionObserver(r=>{clearInterval(timer);if(r[0].isIntersecting&&!calm.matches)timer=setInterval(()=>push(rnd()),900)});simView.observe($('bars'));
+
+/* ---------- videos play only in view ---------- */
+const play=new IntersectionObserver(r=>r.forEach(e=>{const v=e.target;if(calm.matches){v.controls=true;return}e.isIntersecting?v.play().catch(()=>v.controls=true):v.pause()}),{threshold:.3});
+document.querySelectorAll('video').forEach(v=>play.observe(v));
+
+/* ---------- language ---------- */
+const make=(t,x,p)=>{const n=document.createElement(t);n.textContent=x;p.append(n);return n};
+function draw(){document.documentElement.lang=zh?'zh-CN':'en';
+ document.querySelectorAll('[data-z]').forEach(n=>{n.dataset.e??=n.textContent;n.textContent=zh?n.dataset.z:n.dataset.e});
+ document.querySelectorAll('[data-l]').forEach(n=>{n.dataset.a??=n.ariaLabel;n.ariaLabel=zh?n.dataset.l:n.dataset.a});
+ $('lang').textContent=zh?'English':'中文';$('lang').lang=zh?'en':'zh';
+ cards.forEach((c,i)=>{c.b.ariaLabel=L(items[i].t);const s=c.b.querySelector('span');if(s)s.textContent=L(items[i].t)});
+ $('jobs').replaceChildren(...jobs.map(([co,ro,wh,li])=>{const a=document.createElement('article');a.className='job';const h=make('div','',a);make('h3',L(co),h);make('p',L(ro),h);make('p',L(wh),h);const u=make('ul','',a);li.forEach(x=>make('li',L(x),u));return a}));
+ $('kit').replaceChildren(...kit.map(k=>{const a=document.createElement('article'),m=new Image();m.src=src(k.img);m.alt='';a.append(m);make('h3',L(k.t),a);make('p',L(k.d),a);if(k.link)make('p','',a).append(linkTo(k));return a}));
+ sim();arm();if($('dlg').open)fill()}
+try{zh=(localStorage.lang||(navigator.language.startsWith('zh')?'':'en'))==='zh'}catch{}
+if(location.hash==='#zh')zh=true;
+$('lang').onclick=()=>{zh=!zh;try{localStorage.lang=zh?'zh':'en'}catch{}draw()};
+draw();set('ring');
+}
+</script>
+</body></html>
