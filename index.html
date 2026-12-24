@@ -274,9 +274,9 @@ let zh=false;const L=a=>a[zh?1:0];
 
 /* ---------- content: [English, 中文] ---------- */
 const art=(img,en,cn)=>({img,t:[en,cn],d:['Digital illustration','数字插画']});
-const app=(img,t,d,c,k,link)=>({img,t:Array.isArray(t)?t:[t,t],d,c,k,link});
+const app=(img,t,d,c,k,link,o)=>({img,t:Array.isArray(t)?t:[t,t],d,c,k,link,o});
 const kit=[
- app('e2h.svg',['Everything to HTML','万物转网页'],['A public site that rebuilds articles, podcasts and videos as interactive pages, with flow diagrams, timelines and argument maps. A coding agent writes the commits. I choose the sources, set the rules and review.','一个公开网站，把文章、播客和视频重做成可交互的页面，配上流向图、时间线和论证图。代码由 agent 提交，我负责选来源、定规则和审核。'],'#ffd91f','#06233b','https://jy1148.github.io/e2h-everything2html/'),
+ app('e2h',['Everything to HTML','万物转网页'],['A public site that rebuilds articles, podcasts and videos as interactive pages, with flow diagrams, timelines and argument maps. A coding agent writes the commits. I choose the sources, set the rules and review.','一个公开网站，把文章、播客和视频重做成可交互的页面，配上流向图、时间线和论证图。代码由 agent 提交，我负责选来源、定规则和审核。'],'#ffd91f','#06233b','https://jy1148.github.io/e2h-everything2html/','0%'),
  app('motion.svg','HijasonyUIKit',['A React motion kit that agents can assemble into short films. It has grown to 137 components and 159 demos.','一套 React 动效组件，agent 可以用它拼出短片。目前有 137 个组件、159 个演示。'],'#fff','#06233b'),
  app('film.svg',['Animation-video skill','动画视频技能'],['Teaches an agent to storyboard, time the voice-over, record and check a short film. It passed review and joined my team\'s shared AI toolkit, with data-safety rules built in.','教 agent 写分镜、对齐旁白、录制并检查短片。它通过评审，进入了团队共用的 AI 工具库，并内置数据安全规则。'],'#1c57b0','#fff'),
  app('checked.svg',['Explainers you can check','可核对的讲解页'],['Interactive guides to complex systems, from new-joiner onboarding to race conditions I model-checked with TLA+.','用可交互的页面讲清复杂系统，从新人入门，到用 TLA+ 做模型检验的并发问题。'],'#ffd91f','#06233b'),
@@ -320,7 +320,7 @@ const N=items.length,stage=$('stage'),mod=(a,n)=>((a%n)+n)%n;
 let mode='ring',pos=0,goal=0,idle=true,drag=null,seen=true,raf=0,last=0;
 const cards=items.map((it,i)=>{const b=document.createElement('button');b.className='card '+(it.c?'app':'art');
  const im=new Image();im.src=src(it.img);im.alt='';im.draggable=false;b.append(im);
- if(it.c){b.style.cssText=`--c:${it.c};--t:${it.k}`;b.append(document.createElement('span'))}
+ if(it.c){b.style.cssText=`--c:${it.c};--t:${it.k};--o:${it.o||'50%'}`;b.append(document.createElement('span'))}
  b.onfocus=()=>{if(b.matches(':focus-visible'))to(i)};
  b.onclick=()=>{if(!moved)open(i)};
  $('spin').append(b);return{b,v:null,d:0}});
@@ -414,7 +414,7 @@ function draw(){document.documentElement.lang=zh?'zh-CN':'en';
  $('lang').textContent=zh?'English':'中文';$('lang').lang=zh?'en':'zh';
  cards.forEach((c,i)=>{c.b.ariaLabel=L(items[i].t);const s=c.b.querySelector('span');if(s)s.textContent=L(items[i].t)});
  $('jobs').replaceChildren(...jobs.map(([co,ro,wh,li])=>{const a=document.createElement('article');a.className='job';const h=make('div','',a);make('h3',L(co),h);make('p',L(ro),h);make('p',L(wh),h);const u=make('ul','',a);li.forEach(x=>make('li',L(x),u));return a}));
- $('kit').replaceChildren(...kit.map(k=>{const a=document.createElement('article'),m=new Image();m.src=src(k.img);m.alt='';a.append(m);make('h3',L(k.t),a);make('p',L(k.d),a);if(k.link)make('p','',a).append(linkTo(k));return a}));
+ $('kit').replaceChildren(...kit.map(k=>{const a=document.createElement('article'),m=new Image();m.src=src(k.img);m.alt=k.img==='e2h'?(zh?'e2h 网站首页截图':'Screenshot of the e2h home page'):'';a.append(m);make('h3',L(k.t),a);make('p',L(k.d),a);if(k.link)make('p','',a).append(linkTo(k));return a}));
  say();sim();arm();if($('dlg').open)fill()}
 try{zh=(localStorage.lang||(navigator.language.startsWith('zh')?'':'en'))==='zh'}catch{}
 if(location.hash==='#zh')zh=true;
